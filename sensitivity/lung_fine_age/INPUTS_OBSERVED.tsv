@@ -1,0 +1,5 @@
+root	path	bytes	sha256	observation
+KCNE1_LUNG_AMBIENT_RUN	inputs/genes.tsv		af18b4a0406b113b23d3c6462b8d489ee99db679b9af209584211f80a74f5abe	archived_SHA256; bytes not recorded; not rehashed during packaging
+KCNE1_LUNG_AMBIENT_RUN	inputs/pseudobulk_coldata.tsv		d1d1924af94310586e8bceaae62c2d3712739cffac16fc02a99b69f62ee1c433	archived_SHA256; bytes not recorded; not rehashed during packaging
+KCNE1_LUNG_AMBIENT_RUN	inputs/raw_parent_pseudobulk.tsv.gz		1b824a4382944fd6ce17c0a5fa76d8cf5fe5d9de37a0ded1ca707c2a5c83c8f7	archived_SHA256; bytes not recorded; not rehashed during packaging
+KCNE1_LUNG_AMBIENT_RUN	inputs/cell_metadata.parquet		4d1e17816f225978f61a7e82f041bd9a21a9af8f487198388b110bff9b5d7ea1	archived_SHA256; bytes not recorded; not rehashed during packaging

@@ -1,0 +1,11 @@
+{
+  "parameters": {
+    "approved": {
+      "min_cells_per_donor": 10,
+      "demuxlet_rule": "DROPLET.TYPE=SNG and SNG.BEST.GUESS must match the two deposited donors for that Chicago lane"
+    }
+  },
+  "metadata_decisions": {
+    "overlap_audit": "Potential donor overlap with the Yale/New Haven GSE233844 discovery cohort cannot be resolved from public identifiers. This run is a larger overlap-unresolved cohort analysis, not an independent external validation."
+  }
+}

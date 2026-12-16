@@ -1,0 +1,240 @@
+[
+  {
+    "parent": "cMonocyte",
+    "cluster": "cMonocyte__0",
+    "label": "MT2A/HLA-DRA-high",
+    "annotation_status": "marker_supported",
+    "marker_evidence": "MT2A,HLA-DRA,CD74"
+  },
+  {
+    "parent": "cMonocyte",
+    "cluster": "cMonocyte__1",
+    "label": "IL1R2/THBS1-high",
+    "annotation_status": "marker_supported",
+    "marker_evidence": "IL1R2,THBS1,ATP1B3"
+  },
+  {
+    "parent": "cMonocyte",
+    "cluster": "cMonocyte__2",
+    "label": "CXCL8/CXCL2-high",
+    "annotation_status": "mixed_or_uncertain",
+    "marker_evidence": "CXCL8,CXCL2,SFTPC"
+  },
+  {
+    "parent": "cMonocyte",
+    "cluster": "cMonocyte__3",
+    "label": "Heat-shock-high",
+    "annotation_status": "marker_supported_technical_state",
+    "marker_evidence": "HSPA1A,HSPA1B,DNAJB1"
+  },
+  {
+    "parent": "cMonocyte",
+    "cluster": "cMonocyte__4",
+    "label": "Unresolved noncoding/MT-related",
+    "annotation_status": "unresolved",
+    "marker_evidence": "MTCO2P12,DGKI"
+  },
+  {
+    "parent": "cMonocyte",
+    "cluster": "cMonocyte__5",
+    "label": "Unresolved PID1/ABCA1-high",
+    "annotation_status": "unresolved",
+    "marker_evidence": "PID1,ABCA1,DOCK4"
+  },
+  {
+    "parent": "cMonocyte",
+    "cluster": "cMonocyte__6",
+    "label": "IL1B/CXCL8 and MT-RNA-high",
+    "annotation_status": "mixed_or_uncertain",
+    "marker_evidence": "IL1B,CXCL8,MT-TV"
+  },
+  {
+    "parent": "ncMonocyte",
+    "cluster": "ncMonocyte__0",
+    "label": "LST1/S100A4-high",
+    "annotation_status": "marker_supported",
+    "marker_evidence": "LST1,S100A4,TMSB4X"
+  },
+  {
+    "parent": "ncMonocyte",
+    "cluster": "ncMonocyte__1",
+    "label": "MT2A/WARS-high",
+    "annotation_status": "marker_supported",
+    "marker_evidence": "MT2A,WARS,TIMP1"
+  },
+  {
+    "parent": "ncMonocyte",
+    "cluster": "ncMonocyte__2",
+    "label": "Unresolved ABCA1/DOCK4-high",
+    "annotation_status": "unresolved",
+    "marker_evidence": "ABCA1,DOCK4,EPB41L3"
+  },
+  {
+    "parent": "ncMonocyte",
+    "cluster": "ncMonocyte__3",
+    "label": "C1QA/C1QB-high",
+    "annotation_status": "marker_supported",
+    "marker_evidence": "C1QA,C1QB,ABCA1"
+  },
+  {
+    "parent": "ncMonocyte",
+    "cluster": "ncMonocyte__4",
+    "label": "Heat-shock-high",
+    "annotation_status": "marker_supported_technical_state",
+    "marker_evidence": "HSPA1A,HSP90AA1,DNAJB1"
+  },
+  {
+    "parent": "ncMonocyte",
+    "cluster": "ncMonocyte__5",
+    "label": "Macrophage-marker mixed",
+    "annotation_status": "mixed_or_uncertain",
+    "marker_evidence": "APOE,MRC1,PPARG,MARCO"
+  },
+  {
+    "parent": "Macrophage_Alveolar",
+    "cluster": "Macrophage_Alveolar__0",
+    "label": "FN1/CCL18-high",
+    "annotation_status": "marker_supported",
+    "marker_evidence": "FN1,CCL18,CRIP1"
+  },
+  {
+    "parent": "Macrophage_Alveolar",
+    "cluster": "Macrophage_Alveolar__1",
+    "label": "IFI27/IFI6-high",
+    "annotation_status": "marker_supported",
+    "marker_evidence": "IFI27,IFI6,SERPING1"
+  },
+  {
+    "parent": "Macrophage_Alveolar",
+    "cluster": "Macrophage_Alveolar__2",
+    "label": "PLXDC2/TCF7L2-high",
+    "annotation_status": "marker_supported_identity_uncertain",
+    "marker_evidence": "PLXDC2,TCF7L2,PPARG"
+  },
+  {
+    "parent": "Macrophage_Alveolar",
+    "cluster": "Macrophage_Alveolar__3",
+    "label": "IFI27/APOE-high",
+    "annotation_status": "marker_supported_identity_uncertain",
+    "marker_evidence": "IFI27,APOE,IFI6"
+  },
+  {
+    "parent": "Macrophage_Alveolar",
+    "cluster": "Macrophage_Alveolar__4",
+    "label": "LYZ/ribosomal-high",
+    "annotation_status": "unresolved_technical_state",
+    "marker_evidence": "LYZ,RPL21,RPS27"
+  },
+  {
+    "parent": "Macrophage_Alveolar",
+    "cluster": "Macrophage_Alveolar__5",
+    "label": "Cycling MKI67/TOP2A-high",
+    "annotation_status": "marker_supported",
+    "marker_evidence": "MKI67,TOP2A,STMN1,TYMS,UBE2C"
+  },
+  {
+    "parent": "Macrophage_Alveolar",
+    "cluster": "Macrophage_Alveolar__6",
+    "label": "Unresolved ABCA1/MT-related",
+    "annotation_status": "unresolved",
+    "marker_evidence": "ABCA1,MTND4P12,DOCK4"
+  },
+  {
+    "parent": "Macrophage_Alveolar",
+    "cluster": "Macrophage_Alveolar__7",
+    "label": "Ribosomal-high",
+    "annotation_status": "unresolved_technical_state",
+    "marker_evidence": "RPL13A,RPL15,RPL21"
+  },
+  {
+    "parent": "Macrophage_Alveolar",
+    "cluster": "Macrophage_Alveolar__8",
+    "label": "CCL18/MARCO-high",
+    "annotation_status": "marker_supported_identity_uncertain",
+    "marker_evidence": "CCL18,MARCO,HLA-DQA1"
+  },
+  {
+    "parent": "Macrophage_Alveolar",
+    "cluster": "Macrophage_Alveolar__9",
+    "label": "SFTPC/CXCL8 mixed",
+    "annotation_status": "mixed_or_uncertain",
+    "marker_evidence": "SFTPC,CXCL8,CXCL3"
+  },
+  {
+    "parent": "Macrophage_Alveolar",
+    "cluster": "Macrophage_Alveolar__10",
+    "label": "Unresolved PDE4C/NFE2L3-high",
+    "annotation_status": "unresolved",
+    "marker_evidence": "PDE4C,NFE2L3,TRIM69"
+  },
+  {
+    "parent": "Macrophage_Alveolar",
+    "cluster": "Macrophage_Alveolar__11",
+    "label": "Heat-shock-high",
+    "annotation_status": "marker_supported_technical_state",
+    "marker_evidence": "HSPA1A,HSPH1,DNAJB1"
+  },
+  {
+    "parent": "Macrophage",
+    "cluster": "Macrophage__0",
+    "label": "MHC-II/FCN1-high",
+    "annotation_status": "marker_supported",
+    "marker_evidence": "HLA-DRA,HLA-DPA1,FCN1"
+  },
+  {
+    "parent": "Macrophage",
+    "cluster": "Macrophage__1",
+    "label": "SPP1/GPNMB/CHIT1-high",
+    "annotation_status": "marker_supported",
+    "marker_evidence": "SPP1,GPNMB,CHIT1,APOE"
+  },
+  {
+    "parent": "Macrophage",
+    "cluster": "Macrophage__2",
+    "label": "C1Q/APOE-high",
+    "annotation_status": "marker_supported",
+    "marker_evidence": "C1QA,C1QB,C1QC,APOE"
+  },
+  {
+    "parent": "Macrophage",
+    "cluster": "Macrophage__3",
+    "label": "Unresolved DOCK4/THBS1-high",
+    "annotation_status": "unresolved",
+    "marker_evidence": "DOCK4,THBS1,SIPA1L1"
+  },
+  {
+    "parent": "Macrophage",
+    "cluster": "Macrophage__4",
+    "label": "IL1B/CXCL8-high",
+    "annotation_status": "marker_supported",
+    "marker_evidence": "IL1B,CXCL8,CXCL2"
+  },
+  {
+    "parent": "Macrophage",
+    "cluster": "Macrophage__5",
+    "label": "SFTPC/CXCL8 mixed",
+    "annotation_status": "mixed_or_uncertain",
+    "marker_evidence": "SFTPC,CXCL8,CD14"
+  },
+  {
+    "parent": "Macrophage",
+    "cluster": "Macrophage__6",
+    "label": "S100A8/S100A9; noncoding-high",
+    "annotation_status": "mixed_or_uncertain",
+    "marker_evidence": "S100A8,S100A9,THBS1"
+  },
+  {
+    "parent": "Macrophage",
+    "cluster": "Macrophage__7",
+    "label": "Heat-shock-high",
+    "annotation_status": "marker_supported_technical_state",
+    "marker_evidence": "HSPA1A,HSPA1B,DNAJB1"
+  },
+  {
+    "parent": "Macrophage",
+    "cluster": "Macrophage__8",
+    "label": "PPARG/MSR1-high",
+    "annotation_status": "marker_supported_identity_uncertain",
+    "marker_evidence": "PPARG,MSR1,PLXDC2"
+  }
+]

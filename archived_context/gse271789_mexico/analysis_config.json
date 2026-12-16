@@ -1,0 +1,10 @@
+{
+  "parameters": {
+    "approved": {
+      "min_cells_per_donor": 10
+    }
+  },
+  "metadata_decisions": {
+    "overlap_audit": "Mexico City recruitment establishes geographic separation from the Yale/New Haven GSE233844 discovery cohort, but person-level cross-accession identifiers are unavailable; report as geographically independent sensitivity evidence, not deterministic donor de-duplication"
+  }
+}

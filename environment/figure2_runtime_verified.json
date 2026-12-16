@@ -1,0 +1,25 @@
+{
+  "environment_label": "ov_v2_newest",
+  "python": "3.11.18",
+  "runtime_omicverse_version": "2.4.3",
+  "distribution_metadata": {
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "statsmodels": "0.15.0",
+    "h5py": "3.16.0",
+    "anndata": "0.10.9",
+    "pyarrow": "20.0.0",
+    "matplotlib": "3.11.2",
+    "pillow": "13.0.0",
+    "omicverse": "2.4.3"
+  },
+  "dotplot_source_sha256": "fab17b208ec75bc047a7f50a7bfaa335f0144f7173be9f7e6457cddeb2fa94a7",
+  "dotplot_module": "_registry.py",
+  "scope": "Figure 2 actual plotting environment",
+  "matches_saved_figure2_runtime_QA": true,
+  "different_from_blood_environment": true,
+  "probe_only": true,
+  "figure_rendered_during_probe": false,
+  "environment_modified": false
+}

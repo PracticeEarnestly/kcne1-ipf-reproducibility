@@ -1,0 +1,16 @@
+suppressPackageStartupMessages(library(lme4))
+root=normalizePath(commandArgs(trailingOnly=TRUE)[1])
+old=readRDS(file.path(root,'results/age_sex_adjusted_complete_pair.rds'))
+dat=model.frame(old)
+# Reconstruct only already-verified model variables; the effective offset is unchanged.
+dat$library_size=exp(model.offset(dat))
+warnings=character()
+f=withCallingHandlers(glmer.nb(KCNE1_count~age_centered+sex+disease*cell_type+offset(log(library_size))+(1|subject),data=dat,control=glmerControl(optimizer='nloptwrap',optCtrl=list(maxeval=500000))),warning=function(w){warnings<<-c(warnings,conditionMessage(w));invokeRestart('muffleWarning')})
+saveRDS(f,file.path(root,'results/age_sex_adjusted_complete_pair_numeric_check.rds'))
+term='diseaseIPF:cell_typeMacrophage_Alveolar'
+b=fixef(f)[term];s=sqrt(vcov(f)[term,term]);h=f@optinfo$derivs$Hessian;g=f@optinfo$derivs$gradient;sg=solve(chol(h),g)
+out=data.frame(optimizer='nloptwrap',maxeval=500000,n_libraries=nrow(dat),n_donors=nlevels(dat$subject),beta_ln=b,SE_ln=s,CI_low_ln=b-qnorm(.975)*s,CI_high_ln=b+qnorm(.975)*s,P=2*pnorm(-abs(b/s)),beta_log2=b/log(2),singular=isSingular(f),optimizer_code=paste(f@optinfo$conv$opt,collapse=';'),convergence_message=paste(f@optinfo$conv$lme4$messages,collapse=';'),warnings=paste(warnings,collapse=' | '),min_hessian_eigenvalue=min(eigen(h,symmetric=TRUE,only.values=TRUE)$values),max_scaled_gradient=max(abs(sg)),logLik=as.numeric(logLik(f)),beta_difference_from_original=b-fixef(old)[term],logLik_difference=as.numeric(logLik(f)-logLik(old)))
+write.table(out,file.path(root,'qa/paired_NB_numeric_check.tsv'),sep='\t',row.names=FALSE,quote=FALSE)
+writeLines(c(capture.output(summary(f)),capture.output(str(f@optinfo))),file.path(root,'qa/paired_NB_numeric_check_details.txt'))
+print(out)
+stopifnot(!out$singular,out$optimizer_code=='0',!nzchar(out$convergence_message),out$min_hessian_eigenvalue>0,out$max_scaled_gradient<.002,abs(out$beta_difference_from_original)<.001,abs(out$logLik_difference)<.001)

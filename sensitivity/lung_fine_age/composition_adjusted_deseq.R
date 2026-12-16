@@ -1,0 +1,12 @@
+suppressPackageStartupMessages({library(DESeq2);library(data.table)})
+a=commandArgs(TRUE);root=normalizePath(a[1]);state=a[2];src=file.path(Sys.getenv('KCNE1_LUNG_AMBIENT_RUN'),'inputs');out=file.path(root,'results/composition_adjusted');dir.create(out,recursive=TRUE,showWarnings=FALSE)
+md=fread(file.path(src,'pseudobulk_coldata.tsv'),data.table=FALSE,colClasses=c(subject='character'));pc=fread(file.path(root,'inputs/biological_composition_PCs.tsv'),data.table=FALSE,colClasses=c(subject='character'))
+md=merge(md,pc,by=c('subject','cell_type'),all.x=TRUE);d=md[md$cell_type==state & md$n_cells>=10,];d$disease=factor(d$disease,c('Control','IPF'));d$sex=factor(d$sex,c('Female','Male'));d$age_per10=(d$age-mean(d$age))/10;rownames(d)=d$sample
+cols=grep('^composition_PC',names(d),value=TRUE);cols=cols[vapply(d[,cols,drop=FALSE],function(z)all(is.finite(z)),logical(1))]
+form=reformulate(c('age_per10','sex',cols,'disease'));mm=model.matrix(form,d);condition=kappa(cbind(1,scale(mm[,-1,drop=FALSE])),exact=TRUE)
+stopifnot(qr(mm)$rank==ncol(mm),condition<30)
+z=fread(cmd=paste('gzip -dc',shQuote(file.path(src,'raw_parent_pseudobulk.tsv.gz'))),data.table=FALSE);x=as.matrix(z[,-1]);rownames(x)=z[,1];x=x[,d$sample,drop=FALSE];storage.mode(x)='integer';x=x[rowSums(x>0)>=ceiling(.25*ncol(x)),,drop=FALSE]
+ww=character();fit=withCallingHandlers(DESeq(DESeqDataSetFromMatrix(x,d,form),quiet=TRUE),warning=function(w){ww<<-c(ww,conditionMessage(w));invokeRestart('muffleWarning')})
+rr=as.data.frame(results(fit,contrast=c('disease','IPF','Control'),independentFiltering=FALSE,cooksCutoff=FALSE));g=fread(file.path(src,'genes.tsv'),data.table=FALSE);rr$gene_id=rownames(rr);rr$gene_symbol=g$gene_symbol[match(rr$gene_id,g$gene_id)];rr$FDR_genomewide=p.adjust(rr$pvalue,'BH');rr$CI_low=rr$log2FoldChange-qnorm(.975)*rr$lfcSE;rr$CI_high=rr$log2FoldChange+qnorm(.975)*rr$lfcSE;rr$beta_converged=mcols(fit)$betaConv
+fwrite(rr,file.path(out,paste0(state,'_genomewide.tsv.gz')),sep='\t');k=rr[rr$gene_symbol=='KCNE1',];k$cell_type=state;k$n_control=sum(d$disease=='Control');k$n_IPF=sum(d$disease=='IPF');k$genes_tested=sum(is.finite(rr$pvalue));fwrite(k,file.path(out,paste0(state,'_KCNE1.tsv')),sep='\t')
+fwrite(data.frame(cell_type=state,status=ifelse(k$beta_converged,'PASS','NONCONVERGED'),condition_number=condition,warnings=paste(unique(ww),collapse=' | ')),file.path(out,paste0(state,'_diagnostics.tsv')),sep='\t');saveRDS(list(formula=form,coldata=d,genes=rownames(x),size_factors=sizeFactors(fit)),file.path(out,paste0(state,'_metadata.rds')));print(k)

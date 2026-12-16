@@ -1,0 +1,32 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.env
+.Rhistory
+.RData
+*.rds
+*.h5ad
+*.parquet
+*.png
+*.svg
+*.tif
+*.tiff
+*.pdf
+*.docx
+*.xlsx
+*.zip
+
+# Keep manuscripts, reviewer responses and research data out of code releases
+*Manuscript*
+*manuscript*
+*Response_to_Reviewer*
+*.doc
+*.tex
+*.bib
+*.csv
+
+# External inputs and locally generated outputs are never code-release content
+primary_analysis/data/raw/
+primary_analysis/data/processed/
+primary_analysis/reproduced/

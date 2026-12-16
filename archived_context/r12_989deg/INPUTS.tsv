@@ -1,0 +1,6 @@
+path	bytes	sha256	source_url_or_note
+DICE_MONOCYTES_significant.vcf	38643600	edd3236f12fac04da715a54c26225f778e94a928d6b8be9896d3781795160649	https://downloads.dice-database.org/downloads/DICE_DB_1/eqtl/eqtls/MONOCYTES.vcf
+eQTLGen_phase1_significant_cis_eQTLs.txt.gz	322775879	8d963046d7b74cf3533c3510614cdc724e7ad0e325a3d2f7cca63ad13661b4c4	https://download.gcc.rug.nl/downloads/eqtlgen/cis-eqtl/2019-12-11-cis-eQTLsFDR0.05-ProbeLevel-CohortInfoRemoved-BonferroniAdded.txt.gz
+eQTLGen_phase1_cis_README.txt	1645	9f61a616f6276de6d45a7e35577b50596b95d3e76e2ad3c3932cb18f10cd6bdc	https://download.gcc.rug.nl/downloads/eqtlgen/cis-eqtl/README_cis
+finngen_R12_IPF.gz	807974564	243c9c2392f5fe5d55aa808cbc2ca3698f5ecb2fec0887d2bf6699323dae571d	Local existing input; endpoint manifest verification remains recorded separately.
+PanelD_classical_monocyte_all_FDR_significant_DEGs.tsv	207918	4793b6f3a92fa6982d9ca1d90fd00af6d6487ea14f1f39cdbbef4f39fdfabb38	Frozen local DESeq2-derived candidate list.
