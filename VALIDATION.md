@@ -22,4 +22,3 @@ Numeric comparisons used relative tolerance 1e-5 and absolute tolerance 1e-12; m
 The three rendered main figures had the same dimensions as their reference images, but approximately 1.680%, 1.236% and 1.225% of RGB pixels differed, respectively; pixel or byte identity is not claimed. Fine-state labels remain provisional and require biological review.
 
 This is a validation from the specified frozen inputs and reused fits, not independent reproduction from raw data through new annotations. Statistical and biological interpretation requires review. Outputs, patient-level information, frozen labels and sensitive intermediates must remain outside the public repository.
-EOF'
