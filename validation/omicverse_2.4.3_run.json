@@ -1,0 +1,124 @@
+{
+  "python": "3.11.18",
+  "omicverse": "2.4.3",
+  "executed_source_commit": "22e5b15e4dfc020334f03dbfbe0e2b779ebfc2f2",
+  "scope": "sequential 00-07; 06 blood ambient, lung ambient and lung fine-age consecutively in one notebook; frozen inputs",
+  "notebooks": {
+    "00_inputs_and_environment": 0,
+    "01_pbmc_preprocessing": 0,
+    "02_blood_models": 0,
+    "03_candidate_screen": 0,
+    "04_external_and_bulk_blood": 0,
+    "05_lung_primary_interaction": 0,
+    "06_sensitivity_analyses": 0,
+    "07_figures_and_provenance": 0
+  },
+  "code_cell_sha256_normalization": "join code-cell source with two newlines; RUN_ANALYSES set True",
+  "code_cell_sha256": {
+    "00_inputs_and_environment.ipynb": "a3fd726a054e4363594dceb10426b346300a44a875df206d700d13b9ab0938e4",
+    "01_pbmc_preprocessing.ipynb": "d6cbbf05804bcfcd328a4afb384e15188a1ca1d5786911576a760839f93a58e4",
+    "02_blood_models.ipynb": "7575d8d0004a681dfe34f49d8873ffde8f200376bfec4fb5b1c5b2f2597ea08a",
+    "03_candidate_screen.ipynb": "1b787205f314edcd00d15d96de3d55a9a0a488396f57c034a7d58e482755be0f",
+    "04_external_and_bulk_blood.ipynb": "9eeb3a17fd364077ed2cd4678c69eec2c524843a63dd1093c1bc8721c5d395f6",
+    "05_lung_primary_interaction.ipynb": "e2c19aa2608a9ad2bb6d61693215592213f0aaf71a0512fcf2d529c153416db6",
+    "06_sensitivity_analyses.ipynb": "aa83c3369d7816c05644c15f40f53777e2efa4b889f0b8b9b53318cc75b282b9",
+    "07_figures_and_provenance.ipynb": "4d3383ad0b0ab00866acf6f9151a4e9660d4124a54d22fe6e10ebed3ad9e9845"
+  },
+  "input_reuse": [
+    {
+      "kind": "blood_reused_fit_sha256",
+      "count": 76,
+      "mismatches": 0
+    },
+    {
+      "kind": "lung_reused_fit_sha256",
+      "count": 166,
+      "mismatches": 0
+    }
+  ],
+  "blood_technical_checks": {
+    "passed": 148,
+    "total": 148
+  },
+  "fine_technical_checks": {
+    "passed": 28,
+    "total": 28,
+    "scientific_status": "PROVISIONAL_AUTHOR_REVIEW"
+  },
+  "comparison_tolerance": {
+    "rtol": 1e-05,
+    "atol": 1e-12
+  },
+  "comparisons": {
+    "blood_candidate_external_tables_vs_prior": {
+      "matched": 22,
+      "total": 22
+    },
+    "primary_lung_tables_vs_prior": {
+      "matched": 27,
+      "total": 27
+    },
+    "blood_sensitivity_sheets_vs_reference": {
+      "matched": 4,
+      "total": 4
+    },
+    "lung_ambient_sheets_vs_reference": {
+      "matched": 4,
+      "total": 4
+    },
+    "lung_ambient_genomewide_deseq_vs_prior": {
+      "matched": 10,
+      "total": 10
+    },
+    "lung_ambient_genomewide_voom_vs_prior": {
+      "matched": 60,
+      "total": 60
+    },
+    "fine_genomewide_vs_prior": {
+      "matched": 50,
+      "total": 50
+    },
+    "fine_summary_vs_prior": {
+      "matched": 25,
+      "total": 25
+    },
+    "fine_tables_vs_reference": {
+      "matched_entirely": 24,
+      "total": 25,
+      "backend_text_differences": 3
+    }
+  },
+  "figure_comparison": [
+    {
+      "figure": "Figure1.png",
+      "dimensions": [
+        4322,
+        3510
+      ],
+      "different_rgb_pixel_fraction": 0.016797581050241855
+    },
+    {
+      "figure": "Figure2.png",
+      "dimensions": [
+        4322,
+        4530
+      ],
+      "different_rgb_pixel_fraction": 0.012356565771099759
+    },
+    {
+      "figure": "Figure3.png",
+      "dimensions": [
+        4322,
+        3120
+      ],
+      "different_rgb_pixel_fraction": 0.012246600576656106
+    }
+  ],
+  "limitations": [
+    "Frozen labels and other accepted inputs are required and not distributed.",
+    "DecontX fits were reused, not refitted.",
+    "Not independent raw-to-label or raw-to-paper reproduction.",
+    "Backend text differs in three entries and requires author review.",
+    "Figures are not pixel-identical."
+  ]
+}
