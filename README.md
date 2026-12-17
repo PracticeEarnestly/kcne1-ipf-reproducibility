@@ -2,6 +2,10 @@
 
 Code and output-free Jupyter notebooks for the KCNE1–IPF analyses. Start with [notebooks 00–07](notebooks/README.md) in numerical order. Set `RUN_ANALYSES = True` only after configuring the required external inputs and fresh output roots. No patient-level data, raw matrices, accepted labels or fitted objects are distributed.
 
+## Archived release
+
+The Zenodo archive for the validated `v2.1.0-omicverse-2.4.3` release is available at [10.5281/zenodo.25327613](https://doi.org/10.5281/zenodo.25327613). The [concept DOI](https://doi.org/10.5281/zenodo.25327612) resolves to the latest version of this archive. The archived files correspond to the release tag; subsequent README updates on `main` are not part of that snapshot.
+
 ## Environment
 
 The current validation used Python 3.11.18, OmicVerse 2.4.3 and standard Jupyter. Select that Python kernel and set `KCNE1_PYTHON`, `KCNE1_SENSITIVITY_PYTHON` and `KCNE1_FIGURE_PYTHON` to its executable. Statistical models use separate R installations: `KCNE1_DESEQ2_RSCRIPT` = R 4.4.3 / DESeq2 1.46.0; `KCNE1_DECONTX_RSCRIPT` = R 4.4.3 / celda 1.22.0; `KCNE1_VOOM_RSCRIPT` and `KCNE1_NB_RSCRIPT` = R 4.1.3 / edgeR 3.36.0 / limma 3.50.3 / lme4 1.1-37. Optionally set `KCNE1_VOOM_R_LIBS` to the R 4.1 library; the R 4.4 processes do not use it. R statistical models are not OmicVerse operations. Historical analyses did not necessarily use this current environment. Version observations are not a complete lockfile.
