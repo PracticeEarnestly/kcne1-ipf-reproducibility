@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -16,7 +17,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=ROOT / "reproduced/candidate_screen/R5")
     args = parser.parse_args()
-    source = ROOT / "data/processed/candidate_screen/R5"
+    source = Path(os.environ.get("KCNE1_PROCESSED_DIR", str(ROOT / "data/processed"))) / "candidate_screen/R5"
     args.output_dir.mkdir(parents=True, exist_ok=True)
     subprocess.run([
         sys.executable, str(Path(__file__).with_name("04_harmonise_and_screen.py")),

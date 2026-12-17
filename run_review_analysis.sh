@@ -19,6 +19,13 @@ esac
 PYTHON="${KCNE1_PYTHON:-python3}"
 DESEQ_R="${KCNE1_DESEQ2_RSCRIPT:-Rscript}"
 NB_R="${KCNE1_NB_RSCRIPT:-Rscript}"
+run_nb() {
+  if [[ -n "${KCNE1_VOOM_R_LIBS:-}" ]]; then
+    env R_LIBS_USER="$KCNE1_VOOM_R_LIBS" "$NB_R" "$@"
+  else
+    "$NB_R" "$@"
+  fi
+}
 case "$1" in
   blood)
     "$PYTHON" "$CODE_DIR/blood/prepare.py"
@@ -28,7 +35,7 @@ case "$1" in
   lung-models)
     "$PYTHON" "$CODE_DIR/lung/prepare.py"
     "$DESEQ_R" "$CODE_DIR/lung/within_state.R" "$KCNE1_RUN_DIR/lung" "$KCNE1_REPRO_ROOT"
-    "$NB_R" "$CODE_DIR/lung/interaction.R" "$KCNE1_RUN_DIR/lung" "$KCNE1_REPRO_ROOT"
+    run_nb "$CODE_DIR/lung/interaction.R" "$KCNE1_RUN_DIR/lung" "$KCNE1_REPRO_ROOT"
     ;;
   pure-monocytes-k-partners)
     "$PYTHON" "$CODE_DIR/blood/pure_monocytes_prepare.py"
@@ -37,11 +44,11 @@ case "$1" in
     ;;
   outcome-vs-control)
     mkdir -p "$KCNE1_RUN_DIR/blood/results" "$KCNE1_RUN_DIR/blood/models" "$KCNE1_RUN_DIR/blood/provenance"
-    "$DESEQ_R" "$CODE_DIR/blood/outcome_vs_control.R" "$KCNE1_REPRO_ROOT/data/processed" "$KCNE1_PROJECT_ROOT/historical_inputs/blood_pseudobulk/results/broad_classes" "$KCNE1_RUN_DIR/blood"
+    "$DESEQ_R" "$CODE_DIR/blood/outcome_vs_control.R" "$KCNE1_REPRO_ROOT/data/processed" "${KCNE1_BLOOD_FIT_ROOT:-$KCNE1_PROJECT_ROOT/historical_inputs/blood_pseudobulk/results/broad_classes}" "$KCNE1_RUN_DIR/blood"
     ;;
   lung-state-sensitivity)
     mkdir -p "$KCNE1_RUN_DIR/lung/results" "$KCNE1_RUN_DIR/lung/qa"
-    "$NB_R" "$CODE_DIR/lung/interaction_by_state.R" "$KCNE1_RUN_DIR/lung" "$KCNE1_REPRO_ROOT/data/processed/GSE136831_KCNE1_interaction_model_input.tsv" 10 "$KCNE1_RUN_DIR/lung/results/age_sex_adjusted_complete_pair.rds"
+    run_nb "$CODE_DIR/lung/interaction_by_state.R" "$KCNE1_RUN_DIR/lung" "$KCNE1_REPRO_ROOT/data/processed/GSE136831_KCNE1_interaction_model_input.tsv" 10 "$KCNE1_RUN_DIR/lung/results/age_sex_adjusted_complete_pair.rds"
     ;;
   lung-qc)
     "$PYTHON" "$CODE_DIR/lung/prepare_gene_indices.py"
@@ -52,13 +59,13 @@ case "$1" in
     "$PYTHON" "$CODE_DIR/lung/summarize_cell_qc.py"
     ;;
   paired-check)
-    "$NB_R" "$CODE_DIR/lung/check_paired_convergence.R" "$KCNE1_RUN_DIR/lung"
+    run_nb "$CODE_DIR/lung/check_paired_convergence.R" "$KCNE1_RUN_DIR/lung"
     ;;
   recover-original-fit)
     "$DESEQ_R" "$CODE_DIR/blood/export_original_RDS.R"
     ;;
   figures)
-    : "${KCNE1_FIGURE_PYTHON:?Set a compatible plotting interpreter; Figure 2 was independently reproduced with OmicVerse 1.7.9}"
+    : "${KCNE1_FIGURE_PYTHON:?Set the validated Python plotting interpreter}"
     "$KCNE1_FIGURE_PYTHON" "$CODE_DIR/figures/render_figure1.py"
     "$KCNE1_FIGURE_PYTHON" "$CODE_DIR/figures/render_figure2.py"
     "$KCNE1_FIGURE_PYTHON" "$CODE_DIR/figures/render_figure3.py"

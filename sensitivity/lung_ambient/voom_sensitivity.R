@@ -1,6 +1,6 @@
 # Exactly matched raw/corrected flows; floats retained and no cell-wise rounding.
 # Explicit existing R 4.1 user-library; never load packages from the DecontX conda library.
-if(nzchar(Sys.getenv('KCNE1_STAT_R_LIB'))) .libPaths(c(Sys.getenv('KCNE1_STAT_R_LIB'),.libPaths()))
+if(nzchar(Sys.getenv('KCNE1_VOOM_R_LIBS'))) .libPaths(c(Sys.getenv('KCNE1_VOOM_R_LIBS'),.libPaths()))
 suppressPackageStartupMessages({library(limma);library(edgeR);library(data.table)})
 stopifnot(getRversion()=='4.1.3',packageVersion('limma')=='3.50.3',packageVersion('edgeR')=='3.36.0')
 args=commandArgs(trailingOnly=TRUE);root=normalizePath(args[1]);cohort=args[2]

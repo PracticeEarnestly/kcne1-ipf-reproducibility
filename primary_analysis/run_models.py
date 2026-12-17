@@ -12,7 +12,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('target',choices=['all-pbmc','broad-parent','broad-adjusted','broad-unadjusted','marker-monocyte-states','external-GSE249513','external-GSE264196','lung-nb','lung-voom'])
     p.add_argument('--rscript',default='Rscript');p.add_argument('--execute',action='store_true')
-    a=p.parse_args();run=ROOT/'reproduced/models'/a.target;env=os.environ.copy();data=ROOT/'data/processed'
+    a=p.parse_args();env=os.environ.copy();data=Path(env.get('KCNE1_PROCESSED_DIR', str(ROOT/'data/processed')));run=Path(env.get('KCNE1_MODEL_OUTPUT_ROOT', str(ROOT/'reproduced/models')))/a.target
     if a.target=='all-pbmc':
         command=[a.rscript,str(ROOT/'code/03_pbmc_models/04_all_pbmc_deseq2.R'),str(run),str(run/'environment')]
     elif a.target=='broad-parent':
@@ -24,7 +24,8 @@ def main():
         command=[a.rscript,str(ROOT/'code/02_pbmc_doublets/17_manual_monocyte_state_two_models.R'),str(data/'manual_monocyte_states'),str(run/'tables')]
     elif a.target.startswith('external-'):
         acc=a.target.split('-')[1]
-        command=[a.rscript,str(ROOT/'code/04_external_pbmc/02_deseq2.R'),str(data/f'external/{acc}_classical_monocyte_pseudobulk_counts.tsv.gz'),str(data/f'external/{acc}_classical_monocyte_pseudobulk_coldata.tsv'),str(run)]
+        external_data=Path(os.environ.get('KCNE1_EXTERNAL_INPUT_DIR', str(data/'external')))
+        command=[a.rscript,str(ROOT/'code/04_external_pbmc/02_deseq2.R'),str(external_data/f'{acc}_classical_monocyte_pseudobulk_counts.tsv.gz'),str(external_data/f'{acc}_classical_monocyte_pseudobulk_coldata.tsv'),str(run)]
     elif a.target=='lung-nb':command=[a.rscript,str(ROOT/'code/07_lung_models/03_nb_interaction.R'),str(run)]
     else:
         env['KCNE1_SOURCE_ROOT']=str(data/'lung')

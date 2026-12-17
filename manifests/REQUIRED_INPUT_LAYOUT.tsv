@@ -77,3 +77,5 @@ lung_fine_age	KCNE1_LUNG_DEMOGRAPHICS	.	Verified published age and sex by donor	
 lung_fine_age	KCNE1_REPRO_ROOT	data/processed/GSE136831_KCNE1_interaction_model_input.tsv	Original 221-library interaction model input	observed during original analysis; see module manifest	no
 lung_fine_age	module	annotation_map.json	Fixed provisional cluster descriptions and marker evidence	observed during original analysis; see module manifest	no
 lung_fine_age	module	cluster_membership_sha256.json	Non-identifying semantic membership hashes to prevent label drift	observed during original analysis; see module manifest	no
+lung_fine_age	KCNE1_FROZEN_FINE_ROOT	inputs/myeloid_raw.h5ad	accepted matrix for strict comparison	external	no
+lung_fine_age	KCNE1_FROZEN_FINE_ROOT	results/fine/	accepted cluster files and support	external	no

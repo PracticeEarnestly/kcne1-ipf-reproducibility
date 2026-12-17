@@ -15,7 +15,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 run() { local label=$1; shift; "$@" >"$KCNE1_LUNG_AMBIENT_RUN/logs/$label.log" 2>&1; }
 run environment_decontx "$KCNE1_DECONTX_RSCRIPT" --vanilla -e 'stopifnot(getRversion()=="4.4.3",packageVersion("celda")=="1.22.0");sessionInfo()'
 run environment_deseq "$KCNE1_DESEQ2_RSCRIPT" --vanilla -e 'stopifnot(getRversion()=="4.4.3",packageVersion("DESeq2")=="1.46.0");sessionInfo()'
-run environment_voom "$KCNE1_VOOM_RSCRIPT" --vanilla -e 'if(nzchar(Sys.getenv("KCNE1_STAT_R_LIB"))) .libPaths(c(Sys.getenv("KCNE1_STAT_R_LIB"),.libPaths()));stopifnot(getRversion()=="4.1.3",packageVersion("limma")=="3.50.3",packageVersion("edgeR")=="3.36.0");sessionInfo()'
+run environment_voom "$KCNE1_VOOM_RSCRIPT" --vanilla -e 'if(nzchar(Sys.getenv("KCNE1_VOOM_R_LIBS"))) .libPaths(c(Sys.getenv("KCNE1_VOOM_R_LIBS"),.libPaths()));stopifnot(getRversion()=="4.1.3",packageVersion("limma")=="3.50.3",packageVersion("edgeR")=="3.36.0");sessionInfo()'
 run prepare "$KCNE1_SENSITIVITY_PYTHON" "$CODE/prepare_inputs.py"
 run decontx_jobs "$KCNE1_SENSITIVITY_PYTHON" "$CODE/dispatch_decontx.py"
 run decontx_diagnostics "$KCNE1_DECONTX_RSCRIPT" --vanilla "$CODE/check_decontx_fits.R" "$KCNE1_LUNG_AMBIENT_RUN"

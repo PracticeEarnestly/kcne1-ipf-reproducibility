@@ -6,3 +6,5 @@ KCNE1_LUNG_DEMOGRAPHICS	.	Verified published age and sex by donor	no
 KCNE1_REPRO_ROOT	data/processed/GSE136831_KCNE1_interaction_model_input.tsv	Original 221-library interaction model input	no
 module	annotation_map.json	Fixed provisional cluster descriptions and marker evidence	configuration only
 module	cluster_membership_sha256.json	Non-identifying semantic membership hashes to prevent label drift	configuration only
+KCNE1_FROZEN_FINE_ROOT	inputs/myeloid_raw.h5ad	Accepted matching full fine input	no
+KCNE1_FROZEN_FINE_ROOT	results/fine/	Accepted cluster membership and supporting files	no

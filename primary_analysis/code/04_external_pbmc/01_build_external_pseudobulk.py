@@ -4,7 +4,7 @@
 This script deliberately keeps source GEO files read-only.  It does not use
 KCNE1 to define any cells.  GSE264196 uses the deposited author label; because
 GSE249513 lacks a deposited cell-type label, its CD14-positive classical
-monocytes are a provisional, predeclared marker gate described in task.yaml.
+monocytes are a provisional, predeclared marker gate defined below.
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ import pandas as pd
 from scipy import io, sparse
 
 
-RUN_DIR = Path(__file__).resolve().parents[2] / 'reproduced/external'
+RUN_DIR = Path(os.environ['KCNE1_EXTERNAL_OUTPUT_ROOT']).expanduser().resolve()
 SOURCE_ROOT = Path(os.environ["KCNE1_RAW_DATA_ROOT"])
 GSE249513_DIR = SOURCE_ROOT / "GSE249513"
 GSE264196_DIR = SOURCE_ROOT / "GSE264196"

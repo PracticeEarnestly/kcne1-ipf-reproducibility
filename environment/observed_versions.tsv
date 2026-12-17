@@ -1,55 +1,24 @@
-scope	dependency	version	version_kind	evidence
-blood Python / packaging probe	python	3.10.9	runtime interpreter	current Python package metadata
-blood Python / packaging probe	numpy	1.26.4	distribution metadata	current Python package metadata
-blood Python / packaging probe	pandas	2.2.3	distribution metadata	current Python package metadata
-blood Python / packaging probe	scipy	1.11.4	distribution metadata	current Python package metadata
-blood Python / packaging probe	statsmodels	0.14.6	distribution metadata	current Python package metadata
-blood Python / packaging probe	h5py	3.13.0	distribution metadata	current Python package metadata
-blood Python / packaging probe	anndata	0.11.4	distribution metadata	current Python package metadata
-blood Python / packaging probe	pyarrow	20.0.0	distribution metadata	current Python package metadata
-blood Python / packaging probe	matplotlib	3.10.5	distribution metadata	current Python package metadata
-blood Python / packaging probe	pillow	11.0.0	distribution metadata	current Python package metadata
-blood Python / packaging probe	omicverse	2.2.1	distribution metadata	current Python package metadata
-blood and lung DESeq2	R_DESeq2	4.4.3	completed analysis runtime sessionInfo	completed analysis sessionInfo
-blood and lung DESeq2	DESeq2	1.46.0	completed analysis runtime sessionInfo	completed analysis sessionInfo
-blood and lung DESeq2	data.table	1.18.4	completed analysis runtime sessionInfo	completed analysis sessionInfo
-lung negative-binomial models	R_NB	4.1.3	completed analysis runtime sessionInfo	completed analysis sessionInfo
-lung negative-binomial models	lme4	1.1-37	completed analysis runtime sessionInfo	completed analysis sessionInfo
-lung negative-binomial models	Matrix	1.6-4	completed analysis runtime sessionInfo	completed analysis sessionInfo
-blood Python / packaging probe	omicverse	2.2.1	runtime __version__	read-only import in the blood Python environment; not the Figure 2 runtime
-Figure 2 plotting	python	3.11.18	runtime interpreter	actual Figure 2 execution environment ov_v2_newest, read-only probe
-Figure 2 plotting	numpy	1.26.4	distribution metadata	actual Figure 2 execution environment ov_v2_newest, read-only probe
-Figure 2 plotting	pandas	2.3.3	distribution metadata	actual Figure 2 execution environment ov_v2_newest, read-only probe
-Figure 2 plotting	scipy	1.16.3	distribution metadata	actual Figure 2 execution environment ov_v2_newest, read-only probe
-Figure 2 plotting	statsmodels	0.15.0	distribution metadata	actual Figure 2 execution environment ov_v2_newest, read-only probe
-Figure 2 plotting	h5py	3.16.0	distribution metadata	actual Figure 2 execution environment ov_v2_newest, read-only probe
-Figure 2 plotting	anndata	0.10.9	distribution metadata	actual Figure 2 execution environment ov_v2_newest, read-only probe
-Figure 2 plotting	pyarrow	20.0.0	distribution metadata	actual Figure 2 execution environment ov_v2_newest, read-only probe
-Figure 2 plotting	matplotlib	3.11.2	distribution metadata	actual Figure 2 execution environment ov_v2_newest, read-only probe
-Figure 2 plotting	pillow	13.0.0	distribution metadata	actual Figure 2 execution environment ov_v2_newest, read-only probe
-Figure 2 plotting	omicverse	2.4.3	distribution metadata	actual Figure 2 execution environment ov_v2_newest, read-only probe
-Figure 2 plotting	omicverse	2.4.3	runtime __version__	actual Figure 2 QA plus read-only import; dotplot source hash matches
-blood_IO	Python	3.11.18	recorded completed sensitivity environment	blood_ambient/environment/observed_versions.tsv
-blood_IO	anndata	0.10.9	recorded completed sensitivity environment	blood_ambient/environment/observed_versions.tsv
-blood_IO	numpy	1.26.4	recorded completed sensitivity environment	blood_ambient/environment/observed_versions.tsv
-blood_IO	pandas	2.3.3	recorded completed sensitivity environment	blood_ambient/environment/observed_versions.tsv
-blood_IO	scipy	1.16.3	recorded completed sensitivity environment	blood_ambient/environment/observed_versions.tsv
-blood_IO	h5py	3.16.0	recorded completed sensitivity environment	blood_ambient/environment/observed_versions.tsv
-blood_IO	pyarrow	20.0.0	recorded completed sensitivity environment	blood_ambient/environment/observed_versions.tsv
-blood_IO	matplotlib	3.11.2	recorded completed sensitivity environment	blood_ambient/environment/observed_versions.tsv
-blood_IO	Pillow	13.0.0	recorded completed sensitivity environment	blood_ambient/environment/observed_versions.tsv
-DecontX	R	4.4.3	recorded completed sensitivity environment	blood_ambient/environment/observed_versions.tsv
-DecontX	celda	1.22.0	recorded completed sensitivity environment	blood_ambient/environment/observed_versions.tsv
-DESeq2	R	4.4.3	recorded completed sensitivity environment	blood_ambient/environment/observed_versions.tsv
-DESeq2	DESeq2	1.46.0	recorded completed sensitivity environment	blood_ambient/environment/observed_versions.tsv
-voom	R	4.1.3	recorded completed sensitivity environment	blood_ambient/environment/observed_versions.tsv
-voom	limma	3.50.3	recorded completed sensitivity environment	blood_ambient/environment/observed_versions.tsv
-voom	edgeR	3.36.0	recorded completed sensitivity environment	blood_ambient/environment/observed_versions.tsv
-lung_ambient: DecontX	R 4.4.3	celda 1.22.0	recorded completed sensitivity environment	Original completed fit session metadata
-lung_ambient: Raw-count DESeq2	R 4.4.3	DESeq2 1.46.0; data.table 1.18.4	recorded completed sensitivity environment	Original completed model sessionInfo
-lung_ambient: Matched voom	R 4.1.3	limma 3.50.3; edgeR 3.36.0; data.table 1.17.8	recorded completed sensitivity environment	Original completed model sessionInfo
-lung_ambient: Python summaries	Python 3.11.18	NumPy; pandas; SciPy; statsmodels; pyarrow; matplotlib; openpyxl	recorded completed sensitivity environment	Original sensitivity workflow interpreter
-lung_fine_age: Target-blinded clustering	Python 3.11.18	OmicVerse 2.4.3; Scanpy; pynndescent; anndata; scipy; scikit-learn	recorded completed sensitivity environment	Original effective clustering sources and software compatibility record
-lung_fine_age: Age and fine-state DESeq2	R 4.4.3	DESeq2 1.46.0; data.table 1.18.4	recorded completed sensitivity environment	Original completed model sessionInfo
-lung_fine_age: Age NB interaction	R 4.1.3	lme4 1.1-37; Matrix 1.6-4	recorded completed sensitivity environment	Runtime version assertions in completed source
-lung_fine_age: Matched fine-state and composition voom	R 4.1.3	limma 3.50.3; edgeR 3.36.0; data.table 1.17.8	recorded completed sensitivity environment	Original completed model sessionInfo
+scope	component	version	note
+current validation	Python	3.11.18	standard Jupyter and analysis
+current validation	OmicVerse	2.4.3	Python modules and figure renderer
+statistical model	R / DESeq2	4.4.3 / 1.46.0	separate R process
+sensitivity	R / celda	4.4.3 / 1.22.0	separate R process
+statistical model	R / edgeR / limma / lme4	4.1.3 / 3.36.0 / 3.50.3 / 1.1-37	separate R process
+current validation	anndata	0.10.9	observed Python environment
+current validation	scanpy	1.11.5	observed Python environment
+current validation	numpy	1.26.4	observed Python environment
+current validation	pandas	2.3.3	observed Python environment
+current validation	scipy	1.16.3	observed Python environment
+current validation	scikit-learn	1.9.1	observed Python environment
+current validation	pynndescent	0.7.0	observed Python environment
+current validation	harmonypy	2.1.0	observed Python environment
+current validation	umap-learn	0.5.12	observed Python environment
+current validation	matplotlib	3.11.2	observed Python environment
+current validation	seaborn	0.13.2	observed Python environment
+current validation	statsmodels	0.15.0	observed Python environment
+current validation	h5py	3.16.0	observed Python environment
+current validation	pyarrow	20.0.0	observed Python environment
+current validation	nbclient	0.11.0	observed Python environment
+current validation	nbformat	5.11.1	observed Python environment
+current validation	ipykernel	7.4.0	observed Python environment
+current validation	pillow	13.0.0	observed Python environment

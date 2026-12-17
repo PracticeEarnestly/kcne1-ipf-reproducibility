@@ -35,15 +35,17 @@ def main() -> None:
     with gzip.open(lp, "rt") as fh:
         rdr = csv.reader(fh)
         hdr = next(rdr)
+        # The deposited pseudobulk has gene_id and gene_symbol before samples.
+        offset = 2 if len(hdr) > 1 and hdr[1] == "gene_symbol" else 1
         valid_cols = [
             (i, lib_info[c][0], lib_info[c][1], lib_info[c][2])
-            for i, c in enumerate(hdr[1:])
+            for i, c in enumerate(hdr[offset:])
             if c in lib_info and lib_info[c][1] in ("Control", "IPF")
         ]
-        lib_totals = np.zeros(len(hdr) - 1, dtype=np.int64)
+        lib_totals = np.zeros(len(hdr) - offset, dtype=np.int64)
         for row in rdr:
             g = row[0]
-            vals = np.array([int(x) for x in row[1:]], dtype=np.int64)
+            vals = np.array([int(x) for x in row[offset:]], dtype=np.int64)
             lib_totals += vals
             if g in ens_to_sym:
                 lung_rows[ens_to_sym[g]] = vals

@@ -1,7 +1,10 @@
 from pathlib import Path
-import hashlib,json,shutil
+import hashlib,json,shutil,os
 import h5py,numpy as np,pandas as pd
-from anndata.io import read_elem
+try:
+    from anndata.io import read_elem
+except ImportError:
+    from anndata._io.specs import read_elem
 from scipy.sparse import csr_matrix
 
 import sys
@@ -56,8 +59,13 @@ comp['monocyte_fraction']=comp.n_monocytes/comp.n_cells;comp['broad_parent_fract
 assert np.array_equal(comp.loc[md.index,'n_cells'],md.n_cells)
 md.join(comp[['n_monocytes','n_broad_parent','monocyte_fraction','broad_parent_fraction']]).reset_index().to_csv(OUT/'results/composition_coldata.tsv',sep='\t',index=False)
 # Explicit reuse of unchanged outcome inputs; no outcome model is run here.
-prior=ROOT/'historical_inputs/blood_outcomes/results/pbmc';prev=pd.read_csv(prior/'INPUT_SHA256.tsv',sep='\t')
-prev['current_sha256']=[sha(BASE/p) for p in prev.source_relative_path];prev['match']=prev.sha256.eq(prev.current_sha256);assert len(prev)==6 and prev['match'].all()
+prior=Path(os.environ.get('KCNE1_BLOOD_OUTCOME_INPUT', str(ROOT/'historical_inputs/blood_outcomes/results/pbmc')));prev=pd.read_csv(prior/'INPUT_SHA256.tsv',sep='\t')
+def checked_input(relative):
+    path = (BASE / relative).resolve()
+    if not path.is_relative_to(BASE.resolve()):
+        raise ValueError('Outcome manifest input escapes the configured reproducibility root')
+    return path
+prev['current_sha256']=[sha(checked_input(p)) for p in prev.source_relative_path];prev['match']=prev.sha256.eq(prev.current_sha256);assert len(prev)==6 and prev['match'].all()
 prev.to_csv(OUT/'provenance/progression_reuse_input_check.tsv',sep='\t',index=False)
 shutil.copy2(prior/'KCNE1_progressive_vs_stable_DESeq2.tsv',OUT/'results/REUSED_KCNE1_progressive_vs_stable_DESeq2.tsv')
 (OUT/'provenance/preparation_QA.json').write_text(json.dumps({'n_singlets':len(cells),'broad_parent':int(cells.broad_parent.sum()),'accepted_monocytes':int(cells.monocyte.sum()),'raw_KCNE1_display_identical':True,'progression_inputs_matching':6,'read_depth':'UMI depth only; raw read-level metrics unavailable','all_detection_summaries_descriptive':True},indent=2))

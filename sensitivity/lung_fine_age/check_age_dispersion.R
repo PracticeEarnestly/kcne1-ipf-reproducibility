@@ -1,4 +1,4 @@
-if(nzchar(Sys.getenv('KCNE1_STAT_R_LIB'))) .libPaths(c(Sys.getenv('KCNE1_STAT_R_LIB'),.libPaths()))
+if(nzchar(Sys.getenv('KCNE1_VOOM_R_LIBS'))) .libPaths(c(Sys.getenv('KCNE1_VOOM_R_LIBS'),.libPaths()))
 suppressPackageStartupMessages(library(lme4));a=commandArgs(TRUE);root=normalizePath(a[1]);rows=list()
 for(scope in c('age_NB','age_strict_NB'))for(model in c('full','reduced','complete_pair')){
  p=file.path(root,'results',scope,paste0(model,'_selected.rds'));if(!file.exists(p))next

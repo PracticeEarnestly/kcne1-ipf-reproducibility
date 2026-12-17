@@ -1,4 +1,4 @@
-if(nzchar(Sys.getenv('KCNE1_STAT_R_LIB'))) .libPaths(c(Sys.getenv('KCNE1_STAT_R_LIB'),.libPaths()))
+if(nzchar(Sys.getenv('KCNE1_VOOM_R_LIBS'))) .libPaths(c(Sys.getenv('KCNE1_VOOM_R_LIBS'),.libPaths()))
 suppressPackageStartupMessages({library(Matrix);library(data.table)})
 a=commandArgs(TRUE);root=normalizePath(a[1]);src=Sys.getenv('KCNE1_LUNG_AMBIENT_RUN')
 lab=fread(file.path(root,'inputs/fine_cell_labels.tsv'),data.table=FALSE,colClasses=c(subject='character'))

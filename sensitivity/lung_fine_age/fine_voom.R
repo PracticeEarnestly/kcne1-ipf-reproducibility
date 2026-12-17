@@ -1,4 +1,4 @@
-if(nzchar(Sys.getenv('KCNE1_STAT_R_LIB'))) .libPaths(c(Sys.getenv('KCNE1_STAT_R_LIB'),.libPaths()))
+if(nzchar(Sys.getenv('KCNE1_VOOM_R_LIBS'))) .libPaths(c(Sys.getenv('KCNE1_VOOM_R_LIBS'),.libPaths()))
 suppressPackageStartupMessages({library(edgeR);library(limma);library(data.table)})
 stopifnot(getRversion()=='4.1.3',packageVersion('limma')=='3.50.3')
 a=commandArgs(TRUE);root=normalizePath(a[1]);parent=a[2];out=file.path(root,'results/fine_voom');dir.create(out,recursive=TRUE,showWarnings=FALSE)

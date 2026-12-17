@@ -30,3 +30,20 @@ Thumbs.db
 primary_analysis/data/raw/
 primary_analysis/data/processed/
 primary_analysis/reproduced/
+
+# Prevent common local intermediate data and analysis outputs from being added.
+.ipynb_checkpoints/
+.venv/
+outputs/
+results/
+*.log
+*.loom
+*.mtx
+*.gz
+*.fastq
+*.fq
+*.bam
+*.bai
+*.cram
+*.vcf
+*.bcf

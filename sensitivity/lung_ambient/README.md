@@ -1,6 +1,6 @@
 # Lung ambient-RNA and original-subclass sensitivity
 
-This module contains the final analysis sources used for the lung DecontX and original author-subclass analyses. It does not replace the primary raw-count models. This code release was syntax-checked; the computational workflow was not rerun for packaging.
+This module contains the final analysis sources used for the lung DecontX and original author-subclass analyses. It does not replace the primary raw-count models. The computational workflow was validated using the accepted inputs and separately configured statistical environments.
 
 Run `bash sensitivity/lung_ambient/run.sh` from the repository after supplying the environment variables below. Use a new empty output directory. The driver logs each step and stops on errors; it does not install packages. The full matrix and donor metadata are **not included**. This is a reproduction workflow dependent on the stated public inputs and earlier processed inputs, not a self-contained raw-download-to-publication replay.
 
@@ -17,7 +17,7 @@ Run `bash sensitivity/lung_ambient/run.sh` from the repository after supplying t
 | `KCNE1_DECONTX_RSCRIPT` | R 4.4.3, celda 1.22.0, Matrix and data.table in an independent environment. |
 | `KCNE1_DESEQ2_RSCRIPT` | R 4.4.3, DESeq2 1.46.0, data.table 1.18.4. |
 | `KCNE1_VOOM_RSCRIPT` | R 4.1.3, limma 3.50.3, edgeR 3.36.0, data.table 1.17.8. |
-| `KCNE1_STAT_R_LIB` | Optional explicitly configured R library for the R 4.1.3 stack; otherwise the selected Rscript libraries are used. |
+| `KCNE1_VOOM_R_LIBS` | Optional explicitly configured R library for the R 4.1.3 stack; otherwise the selected Rscript libraries are used. |
 
 ## Actual dependency order
 

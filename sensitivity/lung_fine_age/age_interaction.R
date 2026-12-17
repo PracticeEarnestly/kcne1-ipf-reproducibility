@@ -1,4 +1,4 @@
-if(nzchar(Sys.getenv('KCNE1_STAT_R_LIB'))) .libPaths(c(Sys.getenv('KCNE1_STAT_R_LIB'),.libPaths()))
+if(nzchar(Sys.getenv('KCNE1_VOOM_R_LIBS'))) .libPaths(c(Sys.getenv('KCNE1_VOOM_R_LIBS'),.libPaths()))
 suppressPackageStartupMessages(library(lme4))
 stopifnot(getRversion()=='4.1.3',packageVersion('lme4')=='1.1.37',packageVersion('Matrix')=='1.6.4')
 options(digits=17);a=commandArgs(TRUE);root=normalizePath(a[1]);upper=if(length(a)>=2)as.numeric(a[2]) else 78

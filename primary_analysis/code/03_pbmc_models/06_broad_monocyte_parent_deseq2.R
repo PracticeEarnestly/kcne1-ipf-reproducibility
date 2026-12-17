@@ -52,11 +52,9 @@ for (model in c("unadjusted", "adjusted")) {
   table$CI_high <- table$log2FoldChange + qnorm(0.975) * table$lfcSE
   table <- table[, c("gene", "log2FoldChange", "lfcSE", "CI_low", "CI_high", "baseMean", "stat", "pvalue", "padj")]
   names(table) <- c("gene", "log2FC", "lfcSE", "CI_low", "CI_high", "baseMean", "stat", "pval", "FDR")
-  write.table(
-    table,
-    gzfile(file.path(outdir, paste0("broad_monocytes_", model, "_all_genes.tsv.gz")), "wt"),
-    sep = "\t", quote = FALSE, row.names = FALSE
-  )
+  con <- gzfile(file.path(outdir, paste0("broad_monocytes_", model, "_all_genes.tsv.gz")), "wt")
+  write.table(table, con, sep = "\t", quote = FALSE, row.names = FALSE)
+  close(con)
 
   kcne1 <- table[table$gene == "KCNE1", ]
   stopifnot(nrow(kcne1) == 1L, is.finite(kcne1$log2FC), is.finite(kcne1$pval))
